@@ -1,7 +1,7 @@
 Products.MeetingSeraing Changelog
 =================================
 
-4.2.15 (unreleased)
+4.2.15 (2026-12-16)
 -------------------
 
 - Fixed WFA `return_to_advise` so it works with WFA `return_to_proposing_group_with_before_last_validation`
