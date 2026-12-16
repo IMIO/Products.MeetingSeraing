@@ -29,50 +29,50 @@
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
 
-    <tal:field define="fieldName python: 'description'">
-      <metal:f use-macro="context/@@pm-macros/editContentField"/>
-    </tal:field>
-    <tal:field define="fieldName python: 'detailedDescription';">
-      <metal:f use-macro="context/@@pm-macros/editContentField"/>
-    </tal:field>
-
     <tal:comment replace="nothing">Proposing group, category, classifier, toDiscuss</tal:comment>
     <metal:field use-macro="python:here.widget('proposingGroup', mode='edit')"/>
     <metal:field use-macro="python:here.widget('proposingGroupWithGroupInCharge', mode='edit')"/>
     <metal:field use-macro="python:here.widget('groupsInCharge', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('associatedGroups', mode='edit')"/>
     <metal:field use-macro="python:here.widget('category', mode='edit')"/>
     <metal:field use-macro="python:here.widget('classifier', mode='edit')"/>
     <metal:field use-macro="python:here.widget('committees', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('toDiscuss', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('pollType', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('pollTypeObservations', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('manuallyLinkedItems', mode='edit')"/>
-
-    <tal:comment replace="nothing">Associated groups, optional advisers and copyGroups</tal:comment>
-    <table cellpadding="0" cellspacing="0">
-      <tr valign="top">
-        <td tal:condition="python: 'associatedGroups' in usedAttrs"><metal:field use-macro="python:here.widget('associatedGroups', mode='edit')"/></td>
-        <td tal:condition="python: context.showOptionalAdvisers()"><metal:field use-macro="python:here.widget('optionalAdvisers', mode='edit')"/></td>
-        <td tal:condition="python: 'copyGroups' in usedAttrs"><metal:field use-macro="python:here.widget('copyGroups', mode='edit')"/></td>
-      </tr>
-    </table>
-
-    <metal:field use-macro="python:here.widget('oralQuestion', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('itemInitiator', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('optionalAdvisers', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('copyGroups', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('restrictedCopyGroups', mode='edit')"/>
 
     <metal:field use-macro="python:here.widget('preferredMeeting', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('meetingDeadlineDate', mode='edit')"/>
     <metal:field use-macro="python:here.widget('sendToAuthority', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('isAcceptableOutOfMeeting', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('privacy', mode='edit')"/>
-    <metal:field use-macro="python:here.widget('itemKeywords', mode='edit')"/>
+
     <tal:comment replace="nothing">Clonable to other cfg when not using extra fields</tal:comment>
     <tal:clonableToOtherMCsWithoutExtraFields
         condition="python: showClonableToOtherMCs and not showAdvancedClonableToOtherMCs">
         <metal:f use-macro="context/@@pm-macros/otherMeetingConfigsClonable"/>
     </tal:clonableToOtherMCsWithoutExtraFields>
 
+    <metal:field use-macro="python:here.widget('toDiscuss', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('pollType', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('pollTypeObservations', mode='edit')"/>
+
+    <metal:field use-macro="python:here.widget('oralQuestion', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('itemInitiator', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('manuallyLinkedItems', mode='edit')"/>
+
+    <metal:field use-macro="python:here.widget('isAcceptableOutOfMeeting', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('itemKeywords', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('itemTags', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('privacy', mode='edit')"/>
+
     <tal:comment replace="nothing">XXX added printing item in meeting</tal:comment>
     <metal:field use-macro="python:here.widget('isToPrintInMeeting', mode='edit')"/>
+
+    <tal:field define="fieldName python: 'description'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'detailedDescription';">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
 
     <tal:comment replace="nothing">Budget-related information</tal:comment>
     <fieldset tal:condition="python: 'budgetInfos' in usedAttrs">
@@ -83,6 +83,9 @@
         </div>
     </fieldset>
 
+    <tal:field define="fieldName python: 'emergencyMotivation'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
     <tal:field define="fieldName python: 'motivation'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
@@ -92,6 +95,20 @@
     <tal:field define="fieldName python: 'decisionSuite'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
+    <tal:field define="fieldName python: 'decisionEnd'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+
+    <tal:comment replace="nothing">Clonable to other cfg when using extra fields</tal:comment>
+    <tal:clonableToOtherMCsWithExtraFields condition="showAdvancedClonableToOtherMCs">
+        <metal:f use-macro="context/@@pm-macros/otherMeetingConfigsClonable"/>
+    </tal:clonableToOtherMCsWithExtraFields>
+
+    <!-- groupsInChargeNotes field is not integrated in the edit form and only editable thru view/quick edit
+    <tal:field define="fieldName python: 'groupsInChargeNotes'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field-->
+
     <tal:field define="fieldName python: 'inAndOutMoves'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
@@ -99,18 +116,21 @@
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
     <tal:field define="fieldName python: 'committeeObservations'">
-        <metal:f use-macro="context/@@pm-macros/editContentField"/>
-    </tal:field>
-    <tal:field define="fieldName python: 'committeeTranscript'">
-        <metal:f use-macro="context/@@pm-macros/editContentField"/>
-    </tal:field>
-    <tal:field define="fieldName python: 'marginalNotes'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
-    <tal:field define="fieldName python: 'internalNotes'">
+    <tal:field define="fieldName python: 'committeeTranscript'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'votesObservations'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
     <tal:field define="fieldName python: 'meetingManagersNotes'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'meetingManagersNotesSuite'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'meetingManagersNotesEnd'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
     <tal:comment replace="nothing">XXX Interventions</tal:comment>
@@ -120,22 +140,31 @@
     <tal:field define="fieldName python: 'observations'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
+    <tal:comment replace="nothing">XXX PV and DG notes</tal:comment>
     <tal:field define="fieldName python: 'pvNote'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
     <tal:field define="fieldName python: 'dgNote'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
+    <tal:field define="fieldName python: 'marginalNotes'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'internalNotes'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
 
-    <metal:field use-macro="python:here.widget('itemTags', mode='edit')"/>
-    <table cellpadding="0" cellspacing="0" width="100%">
-      <tr valign="top">
-      </tr>
-      <tr valign="top">
-        <td><metal:field use-macro="python:here.widget('templateUsingGroups', mode='edit')"/></td>
-        <td><metal:field use-macro="python:here.widget('meetingTransitionInsertingMe', mode='edit')"/></td>
-      </tr>
-    </table>
+    <!-- follow-up related fields are not integrated in the edit form and only editable thru view/quick edit
+    <tal:field define="fieldName python: 'neededFollowUp'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'providedFollowUp'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field -->
+
+    <metal:field use-macro="python:here.widget('templateUsingGroups', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('meetingTransitionInsertingMe', mode='edit')"/>
+
     <metal:field use-macro="python:here.widget('itemAssembly', mode='edit')"/>
     <metal:field use-macro="python:here.widget('itemAssemblyExcused', mode='edit')"/>
     <metal:field use-macro="python:here.widget('itemAssemblyAbsents', mode='edit')"/>

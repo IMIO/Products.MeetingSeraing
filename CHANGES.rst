@@ -11,6 +11,19 @@ Products.MeetingSeraing Changelog
 - Added custom field `MeetingConfig.transitionsReinitializingTakenOverBy`
   to `ITEM_WF_TRANSITION_ATTRS` so it is managed when item WF transitions changed.
   [gbastien]
+- Re-sync `meetingitem_view.pt` with `Products.PloneMeeting` (fields reordered
+  at end of view, hide meeting related informations when using `no_meeting`
+  workflow adaptation).
+  [gbastien]
+- Re-sync `meetingitem_edit.pt` with `Products.PloneMeeting`, it was based on
+  the 2020 version so fields `restrictedCopyGroups`, `meetingDeadlineDate`,
+  `emergencyMotivation`, `decisionEnd`, `votesObservations`,
+  `meetingManagersNotesSuite` and `meetingManagersNotesEnd` were not editable
+  in the edit form.  Specific fields `isToPrintInMeeting`, `interventions`,
+  `pvNote` and `dgNote` are kept.
+  [gbastien]
+- Removed no more used `meeting_edit.pt`, meeting is a DX content type.
+  [gbastien]
 
 4.2.14 (2026-09-28)
 -------------------
