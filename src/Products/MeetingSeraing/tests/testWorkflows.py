@@ -133,13 +133,13 @@ class testWorkflows(MeetingSeraingTestCase, mctw):
     def test_pm_WorkflowPermissions(self):
         """Bypass this test..."""
         pm_logger.info(
-            "Bypassing , {0} not used in MeetingSeraing".format(self._testMethodName)
+            "Bypassing {0} not used in MeetingSeraing".format(self._testMethodName)
         )
 
     def test_pm_RecurringItems(self):
         """Bypass this test..."""
         pm_logger.info(
-            "Bypassing , {0} not used in MeetingSeraing".format(self._testMethodName)
+            "Bypassing {0} not used in MeetingSeraing".format(self._testMethodName)
         )
 
     def test_pm_MeetingExecuteActionOnLinkedItemsGiveAccessToAcceptedItemsOfAMeetingToPowerAdvisers(
