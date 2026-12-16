@@ -54,6 +54,7 @@
         <td tal:condition="python: 'associatedGroups' in usedAttrs"><metal:field use-macro="python:here.widget('associatedGroups', mode='edit')"/></td>
         <td tal:condition="python: context.showOptionalAdvisers()"><metal:field use-macro="python:here.widget('optionalAdvisers', mode='edit')"/></td>
         <td tal:condition="python: 'copyGroups' in usedAttrs"><metal:field use-macro="python:here.widget('copyGroups', mode='edit')"/></td>
+        <td tal:condition="python: 'restrictedCopyGroups' in usedAttrs"><metal:field use-macro="python:here.widget('restrictedCopyGroups', mode='edit')"/></td>
       </tr>
     </table>
 
@@ -61,6 +62,7 @@
     <metal:field use-macro="python:here.widget('itemInitiator', mode='edit')"/>
 
     <metal:field use-macro="python:here.widget('preferredMeeting', mode='edit')"/>
+    <metal:field use-macro="python:here.widget('meetingDeadlineDate', mode='edit')"/>
     <metal:field use-macro="python:here.widget('sendToAuthority', mode='edit')"/>
     <metal:field use-macro="python:here.widget('isAcceptableOutOfMeeting', mode='edit')"/>
     <metal:field use-macro="python:here.widget('privacy', mode='edit')"/>
@@ -83,6 +85,9 @@
         </div>
     </fieldset>
 
+    <tal:field define="fieldName python: 'emergencyMotivation'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
     <tal:field define="fieldName python: 'motivation'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
@@ -92,6 +97,15 @@
     <tal:field define="fieldName python: 'decisionSuite'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
+    <tal:field define="fieldName python: 'decisionEnd'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+
+    <tal:comment replace="nothing">Clonable to other cfg when using extra fields</tal:comment>
+    <tal:clonableToOtherMCsWithExtraFields condition="showAdvancedClonableToOtherMCs">
+        <metal:f use-macro="context/@@pm-macros/otherMeetingConfigsClonable"/>
+    </tal:clonableToOtherMCsWithExtraFields>
+
     <tal:field define="fieldName python: 'inAndOutMoves'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
@@ -104,6 +118,9 @@
     <tal:field define="fieldName python: 'committeeTranscript'">
         <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
+    <tal:field define="fieldName python: 'votesObservations'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
     <tal:field define="fieldName python: 'marginalNotes'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
@@ -111,6 +128,12 @@
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
     <tal:field define="fieldName python: 'meetingManagersNotes'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'meetingManagersNotesSuite'">
+      <metal:f use-macro="context/@@pm-macros/editContentField"/>
+    </tal:field>
+    <tal:field define="fieldName python: 'meetingManagersNotesEnd'">
       <metal:f use-macro="context/@@pm-macros/editContentField"/>
     </tal:field>
     <tal:comment replace="nothing">XXX Interventions</tal:comment>
