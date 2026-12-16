@@ -15,12 +15,11 @@ Products.MeetingSeraing Changelog
   at end of view, hide meeting related informations when using `no_meeting`
   workflow adaptation).
   [gbastien]
-- Re-sync `meetingitem_edit.pt` with `Products.PloneMeeting`, it was based on
-  the 2020 version so fields `restrictedCopyGroups`, `meetingDeadlineDate`,
+- Added missing fields `restrictedCopyGroups`, `meetingDeadlineDate`,
   `emergencyMotivation`, `decisionEnd`, `votesObservations`,
-  `meetingManagersNotesSuite` and `meetingManagersNotesEnd` were not editable
-  in the edit form.  Specific fields `isToPrintInMeeting`, `interventions`,
-  `pvNote` and `dgNote` are kept.
+  `meetingManagersNotesSuite`, `meetingManagersNotesEnd` and the clonable to
+  other meeting configs extra fields to `meetingitem_edit.pt`, they were not
+  editable in the edit form.  The Seraing order of the fields is kept.
   [gbastien]
 - Removed no more used `meeting_edit.pt`, meeting is a DX content type.
   [gbastien]
