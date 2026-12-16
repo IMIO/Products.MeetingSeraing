@@ -1,6 +1,12 @@
 Products.MeetingSeraing Changelog
 =================================
 
+4.2.16 (unreleased)
+-------------------
+
+- Nothing changed yet.
+
+
 4.2.15 (2026-12-16)
 -------------------
 
